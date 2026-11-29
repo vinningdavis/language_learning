@@ -44,3 +44,7 @@ A lesson counts as taught only if it ended with the learner producing the form. 
 ## The vocabulary log
 
 Claude keeps the words it introduces in `vocab_log_{language}.md`, a markdown table with each word's gloss, the date it was introduced, when it was last reviewed and when it is next due. Due words come back in later exercises, including as the everyday words in drill sentences; each successful review pushes the next one further out, and a miss brings the word back within a day or two. Claude creates the file the first time a session introduces new words; add it to the Project's files, and re-upload it whenever Claude hands back a new version.
+
+## Credits and licence
+
+Released under the MIT License (see `LICENSE`). `learner-grill` is adapted from Matt Pocock's `grill-me` skill; see `THIRD-PARTY-NOTICES.md`. Academic work drawn on in designing the skills is listed in `REFERENCES.md`.
