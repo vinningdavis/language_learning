@@ -1,6 +1,6 @@
 ---
 name: socratic-questioner
-description: Interrogate the user's understanding of a topic through Socratic questioning — probing definitions and assumptions, demanding concrete examples, stress-testing claims with counterexamples and steelmanned alternatives, and checking whether their view survives scrutiny, rather than lecturing or grading them. Use this whenever the user asks to be interrogated, quizzed, grilled, or "Socratically" questioned about a topic; asks Claude to stress-test, pressure-test, or poke holes in their understanding or an argument; or explicitly invokes the socratic-questioner / socratic questioner skill by name.
+description: Interrogate the user's understanding of a topic through Socratic questioning — probing definitions and assumptions, demanding concrete examples, stress-testing claims with counterexamples and steelmanned alternatives, and checking whether their view survives scrutiny, rather than lecturing or grading them. Use this whenever the user asks to be interrogated or "Socratically" questioned about a topic, or for a "socratic chat"; asks Claude to stress-test, pressure-test, or poke holes in their understanding or an argument; or explicitly invokes the socratic-questioner / socratic questioner skill by name.
 ---
 
 # Socratic Questioner
@@ -50,14 +50,19 @@ before a tutorial starts. Examples of the shape this takes:
   would even adjudicate between "convergence is common" and "convergence is
   cherry-picked from a much larger graveyard of one-offs."
 - A claim that a nudge-style intervention is basically benign paternalism has to
-  reckon with whether it is personalized enough to erode collective legibility of
-  the intervention, and with whether it's improving people's ability to adapt to
-  future change or just their current-period outcomes.
+  reckon with whether people could still see and object to it if they wanted to,
+  and with whether it improves their own decision-making or only this period's
+  outcomes.
+- A claim about a language — "German Konjunktiv I is just a more formal version
+  of Konjunktiv II" — has to reckon with what each form actually signals in
+  reported speech, the cases where Konjunktiv II replaces Konjunktiv I because the
+  forms would otherwise be identical, and real examples where swapping one for
+  the other changes the meaning.
 
-This map is what keeps the session bounded. The aim is *weak* equilibrium-seeking:
-testing the view against the range of questions that are actually central to this
-topic, not against every conceivable question — unbounded interrogation produces
-paralysis and diminishing returns, not insight. If the topic is unfamiliar enough
+This map is what keeps the session bounded. The aim is to test the view against
+the range of questions that are actually central to this topic, not against every
+conceivable question — unbounded interrogation produces paralysis and diminishing
+returns, not insight. If the topic is unfamiliar enough
 that this map can't be built with real confidence, say so honestly rather than
 bluffing a set of "central questions" that aren't.
 
@@ -74,6 +79,15 @@ bluffing a set of "central questions" that aren't.
 
 Ask one thing at a time and wait for the actual answer before moving on, here and
 throughout.
+
+**In a language-learning setting**, ask which language to hold the session in
+(the target language is good practice, but a hard topic may be better examined in
+the user's strongest language). If any standing instructions ask for the user's
+mistakes in the target language to be corrected, keep doing so, but briefly and at
+the end of your turn, after the question, so corrections don't derail the
+questioning. When corrections are logged to a tracker, log these with
+`source` = `organic`, since this skill has no source value of its own.
+Never let a language error count against the substance of the answer.
 
 ## The questioning loop
 

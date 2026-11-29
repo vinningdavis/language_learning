@@ -42,11 +42,15 @@ available record were complete.
 
 - The **Event Log** sheet of the project's tracker workbook — every
   correction, whatever produced it (`language-correction-partner`,
-  `language-proficiency-interview`, `language-drills`,
+  `language-proficiency-interview`, `language-drills`, `language-teach`,
   `language-diagnostic-screen`, or an ordinary conversation where something
-  got flagged in passing and logged as `organic`).
-- The **Diagnostic Snapshots** sheet — periodic level estimates and
-  notable-pattern summaries from past `language-proficiency-interview` runs.
+  got flagged in passing and logged as `organic`). Drills and teaching
+  sessions also log correct answers (`correct-first-try`), so not every row
+  is an error: an *error row* is any row whose outcome is not
+  `correct-first-try`.
+- The **Diagnostic Snapshots** sheet — level estimates and notable-pattern
+  summaries written by `language-proficiency-interview` after each
+  interview or transcript review.
 - The **Coverage Map** sheet, if present — for context on how much of the
   domain checklist `language-diagnostic-screen` has covered.
 - Anything else in the project's files that bears on the question (saved
@@ -78,17 +82,38 @@ a guess dressed up as one.
    (a dedicated second pass, specifically hunting for what recurs) applies
    here across the whole log.
 4. **Look across these angles, not just one:**
-   - **Recurrence** — which `construction` values show up more than once or
-     twice. A single occurrence is noise; three or more across separate
-     sessions is a pattern worth naming.
-   - **Trajectory** — for a recurring construction, is it thinning out over
-     time (occurrences spread further apart, more `self-repaired` or
-     `correct-first-try` outcomes recently) or holding steady (as frequent
-     and as unrepaired now as when it was first logged)? A pattern that's
-     actually improving deserves to be reported as improving, not just as
-     present.
+   - **Recurrence** — group error rows by `domain` first (it is copied
+     from the Coverage Map, so it is consistent across sessions), then look
+     at the `construction` values within each domain for the specific
+     point. Count drill and teach sessions as the tracker README does: all
+     `test-skill` (or all `teach-skill`) rows in one domain on one date are
+     one session, which counts as a single error row if more than one in
+     five of its items were wrong, and as none otherwise; error rows from
+     other sources count one by one. A single error is noise; three or more
+     error rows, counted this way, on at least two different dates,
+     anywhere in the log, is a pattern worth naming.
+     Call it *current* only if it meets the tracker README's definition of
+     recurring: three or more error rows within the last six weeks, on at
+     least two different dates, counting only rows after the domain's most
+     recent "taught" note or `clear` screening. A pattern that isn't
+     current is *dormant*: report it as such, since it may have been
+     resolved or thinned to occasional slips, and don't send the learner to
+     drill it. Never
+     count `correct-first-try` rows towards recurrence. For older rows with no
+     `domain`, group by `construction` using judgement, since the same
+     point may have been worded differently each time.
+   - **Trajectory** — for a recurring domain or construction, is it
+     thinning out over time (errors spread further apart, a rising share of
+     `correct-first-try`, `self-repaired` or `repaired-after-prompt`
+     outcomes recently) or holding steady (as frequent and as unrepaired
+     now as when it was first logged)? A pattern that's actually improving
+     deserves to be reported as improving, not just as present. Keep in
+     mind that `correct-first-try` rows only come from drills and teaching,
+     so a construction that has been drilled a lot will have more of them
+     whether or not free use has improved; check whether its `organic` and
+     `correction-skill` errors have thinned too.
    - **Source concentration** — does an error type show up only inside
-     structured sessions (`correction-skill`, `test-skill`) and never as
+     structured sessions (`correction-skill`, `test-skill`, `teach-skill`) and never as
      `organic`, or the reverse? That's informative either way: only ever
      appearing in structured practice might mean it's being handled
      successfully in free use, or might mean structured sessions are simply
@@ -100,18 +125,22 @@ a guess dressed up as one.
      get reported with the same certainty as a well-attested pattern built
      on `normal` rows.
    - **Confident-but-wrong.** Cross `learner_confidence` against outcome,
-     separately from ordinary recurrence. A row marked `learner_confidence`
-     = `high` alongside an incorrect outcome (`not-repaired`, or a
-     `diagnostic-screen` confirmed gap) is a specific, higher-priority
+     separately from ordinary recurrence. An error row marked
+     `learner_confidence` = `high` (any outcome other than
+     `correct-first-try`, including a `diagnostic-screen` confirmed gap)
+     is a specific, higher-priority
      pattern, not just another data point in the construction's tally —
      it's a likely misconception the learner doesn't know to question, and
-     more informative than an unmarked or low-confidence error. Report these as their own category
-     even if the underlying construction only appears once or twice; a
+     more informative than an unmarked or low-confidence error. Report
+     these as their own category even if the underlying construction only
+     appears once or twice; a
      single confident-wrong instance is worth more attention than its raw
      recurrence count would otherwise earn. Worth noting the reverse too:
      a construction with several `low` confidence marks that all turned
      out correct is a learner who knows more than they think, and worth
-     saying so.
+     saying so. If almost no rows carry a `learner_confidence` mark, say
+     so, and remind the learner that ! and ? marks are what make this
+     section possible.
    - **The Diagnostic Snapshots trend**, if more than one exists — is the
      level estimate moving, and does the direction match what the Event Log
      would predict? A rising level alongside a flat or worsening error
@@ -131,8 +160,8 @@ Structure:
 1. **Headline** — two or three sentences on the overall shape: what's
    improving, what's stable, what's newly appearing.
 2. **Recurring patterns** — each one named, with its recurrence count, date
-   range, trajectory (thinning / steady / worsening), and which source(s)
-   it shows up under.
+   range, trajectory (thinning / steady / worsening), whether it is
+   current or dormant, and which source(s) it shows up under.
 3. **Confident-but-wrong** — its own short section, separate from ordinary
    recurring patterns, listing anything that surfaced high learner
    confidence paired with an incorrect outcome. Named individually even at
@@ -146,12 +175,17 @@ Structure:
 5. **What the log can't tell you** — say plainly what's out of view: chats
    never captured in the tracker, sample sizes too small to trust yet,
    anything that would need more data before a real conclusion is possible.
-6. **A suggestion, if warranted** — whether a `language-drills` session on a
-   specific recurring construction (confident-but-wrong findings are
-   usually the best candidates here), or a fresh `language-proficiency-interview`,
-   is likely to be more useful right now than continuing as-is. Offer this
-   as a suggestion with reasoning attached, not a redirection — the
-   learner's own goals for the session still come first.
+6. **A suggestion, if warranted** — whether a session on a specific
+   recurring construction (confident-but-wrong findings are usually the
+   best candidates here), or a fresh `language-proficiency-interview`, is
+   likely to be more useful right now than continuing as-is. For a
+   construction, name the skill that fits: `language-teach` if the learner
+   was never taught it (no "taught" note on the Coverage Map, and the
+   learner confirms; a "lesson attempted" note, or `teach-skill` rows
+   without a "taught" note, mean a lesson was tried but didn't land),
+   `language-drills` if they were. Offer this as a suggestion with
+   reasoning attached, not a redirection — the learner's own goals for the
+   session still come first.
 
 ## What to avoid
 
@@ -160,6 +194,9 @@ Structure:
   files.
 - Reporting a pattern built from a handful of rows with the same confidence
   as one with a long, consistent history.
+- Counting all rows, including `correct-first-try`, as errors.
+- Reporting a dormant pattern as a current problem, or suggesting drills
+  for one.
 - Treating `lower-confidence` rows as equally strong evidence as `normal`
   ones once they're aggregated into a pattern.
 - Skimming for a single striking row instead of reading the whole

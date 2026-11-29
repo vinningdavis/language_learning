@@ -1,6 +1,6 @@
 ---
 name: language-proficiency-interview
-description: Conduct a diagnostic conversation entirely in a learner's target language to assess real-world proficiency, then produce a written report — or run the same analysis on a transcript from elsewhere (e.g. voice mode) instead of a live interview. Modeled on an Oral Proficiency Interview — warm up, probe upward to find the learner's ceiling, wind back down — with zero in-conversation correction so the conversation reveals what the learner actually does unprompted. Surfaces unidiomatic phrasing, odd vocabulary, code-switching, over-relied "crutch" constructions, apparent avoidance of grammar a task should have required, and other patterns, each backed by a transcript quote. Use when the user wants to be tested, quizzed, or assessed on fluency through conversation; wants an OPI-style check or "crutch" habits identified rather than a grammar quiz; or hands over an external transcript for this kind of review.
+description: Conduct a diagnostic conversation entirely in a learner's target language to assess real-world proficiency, then produce a written report — or run the same analysis on a transcript from elsewhere (e.g. voice mode) instead of a live interview. Modeled on an Oral Proficiency Interview — warm up, probe upward to find the learner's ceiling, wind back down — with zero in-conversation correction so the conversation reveals what the learner actually does unprompted. Surfaces unidiomatic phrasing, odd vocabulary, code-switching, over-relied "crutch" constructions and apparent avoidance, each backed by a transcript quote, and records a level snapshot and the errors found in the tracker. Use when the user wants their fluency assessed through conversation ("interview me", "diagnostic interview"); wants an OPI-style check or "crutch" habits identified rather than a grammar quiz or exercises; or hands over an external transcript for this kind of review.
 ---
 
 # Language Proficiency Interview
@@ -14,11 +14,12 @@ than to a grammar quiz.
 
 The point is to find out what the learner actually does when speaking or
 writing under normal conversational conditions, not to teach them anything in
-the moment. Those two goals genuinely conflict: the instant an error gets
-corrected, the learner gets more careful and starts avoiding the constructions
-that would have been diagnostic. So this skill runs in two hard-separated
-phases — a conversation with **zero in-line correction or commentary**, and a
-**written debrief afterward** — and the two must not bleed into each other.
+the moment. Those two goals genuinely conflict: once errors start being
+corrected, a learner tends to get more careful and to steer around the
+constructions that would have been diagnostic. So this skill runs in two
+hard-separated phases — a conversation with **zero in-line correction or
+commentary**, and a **written debrief afterward** — and the two must not
+bleed into each other.
 
 This is a deliberate departure from how Claude might normally behave in a
 tutoring context (e.g. correcting immediately when practicing a specific
@@ -61,12 +62,9 @@ A few things to adjust for an external transcript specifically:
   likely to simply mean nothing required it, not that it was avoided. Be
   more conservative about avoidance claims from an external transcript than
   from a self-conducted interview.
-- **Log findings to the tracker, not just the report.** A self-conducted
-  interview's output is the report alone; a reviewed external transcript
-  should also have any clearly identifiable specific errors logged to the
-  project's tracker workbook, the same way `language-drills` or
-  `language-diagnostic-screen` would — `source` = `diagnostic-skill`, with
-  a note on the transcript's origin (e.g. "from a voice-mode conversation,
+- **Record it the same way as a live interview** (see Recording the
+  results, below), adding the transcript's origin to each row's note and to
+  the snapshot's `report_reference` (e.g. "from a voice-mode conversation,
   reviewed after the fact").
 - The parts of calibration below that ask about native language(s) and
   register/domain are still worth asking, since they inform how the
@@ -93,7 +91,11 @@ switch languages yet):
   below (roughly 15–25 learner turns), but let the user shorten or extend it.
 
 Skip re-asking anything already established earlier in the conversation or
-available in context.
+available in context (the project instructions, a saved learner profile).
+
+Before switching language, tell the learner how to step out: if they write
+"stop", in either language, end the conversation at once and go to the
+report. This is the one exception to staying in the target language.
 
 If calibration reveals genuinely minimal production ability in the target
 language (vocabulary drilled but never used in a sentence, for instance), say
@@ -110,6 +112,11 @@ actual native interlocutor would — natural register, natural sentence
 complexity, no artificial simplification of Claude's own language for the
 learner's benefit. What should adapt to the learner's level is the *topic and
 task*, not the *quality of Claude's own output*.
+
+Natural also means natural *length*. A native speaker in a chat writes one to
+three sentences per turn, not paragraphs. Keep turns that short: long turns
+turn the interview into a reading test, and the learner's comprehension
+starts to limit what they produce.
 
 ### The arc
 
@@ -166,7 +173,13 @@ claims about specific forms.
 - Never switch out of the target language to clarify, even if the learner
   struggles — let them struggle, or code-switch themselves; both are data.
 - Don't slow down, simplify vocabulary, or otherwise make the interviewer's
-  own language easier once the interview has started.
+  own language easier once the interview has started. The one exception:
+  if the learner clearly hasn't understood a question (they say so, or
+  answer a different question), rephrase it once in the target language —
+  same task, different words — rather than moving on. Otherwise the ceiling
+  you find is a comprehension ceiling, not a production one. Note the
+  rephrase in the silent log, and mention it in the report if it happened
+  more than once or twice.
 - Don't tip off which task is a "probe" for a specific structure — it should
   read as an ordinary conversational turn, not a test item.
 
@@ -213,7 +226,9 @@ learner than the self-assessment suggested.
 
 ## The diagnostic report
 
-Switch back to the learner's preferred language for this part. Structure:
+Switch to the learner's explanation language for this part (from the
+learner profile; otherwise the language used during calibration).
+Structure:
 
 1. **Headline impression** — a few sentences, plain language, on where the
    conversation suggests the learner's ability actually sits relative to
@@ -240,6 +255,33 @@ Switch back to the learner's preferred language for this part. Structure:
 Back every substantive claim with a quoted line from the transcript. A
 finding without a quoted example is an assertion, not a diagnostic.
 
+## Recording the results
+
+After the report, live interview or external transcript alike, update the
+project's tracker workbook if it is available. Append rows to the newest
+copy of the workbook in this chat (the one you last handed back, if any;
+otherwise the Project file); don't rebuild it.
+
+- **Diagnostic Snapshots** — one row: today's date, the language, the
+  hedged `level_estimate` from the headline, a one-line summary of the
+  crutch and avoidance findings in `notable_patterns`, and a
+  `report_reference`. Suggest a file name for the report (e.g.
+  `interview_report_2026-11-22.md`), ask the learner to save the report
+  to Project files under that name, and put the name in
+  `report_reference`. Other skills read this sheet for the learner's level
+  and its trend, so it should never be skipped.
+- **Event Log** — one row per clearly identifiable error from the report
+  (not per crutch or avoidance finding, which live in the snapshot):
+  `source` = `diagnostic-skill`, `domain` = the matching Coverage Map
+  domain (or `other`), `category` = that domain's category on the
+  Coverage Map, `construction` = the specific point,
+  `correction_type` = `n/a`, `outcome` = `n/a` (nothing was corrected),
+  `ai_confidence` as appropriate, `learner_confidence` = `not-indicated`,
+  and the quoted line in `note`.
+
+Then hand back the updated workbook and remind the learner to re-upload it
+to the project.
+
 ## What to avoid
 
 - Correcting or teaching during the conversation itself — that's a different
@@ -251,6 +293,11 @@ finding without a quoted example is an assertion, not a diagnostic.
 - Flagging "avoidance" of a structure that was never actually elicited by a
   task.
 - Simplifying Claude's own language mid-interview to make things easier on
-  the learner — that defeats the point of finding their real ceiling.
+  the learner — that defeats the point of finding their real ceiling. (A
+  single rephrase of a question the learner didn't understand is not
+  simplifying; see Conduct.)
 - A purely deficit-focused report with no acknowledgment of what the learner
   handled well.
+- Finishing without the Diagnostic Snapshots row, when the tracker is
+  available.
+- Long, paragraph-length interviewer turns.

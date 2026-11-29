@@ -27,14 +27,31 @@ harder instances of it, with a clear right answer.
 
 - If the learner names a specific construction, use it.
 - If they don't, and the project's tracker workbook is available, read the
-  Event Log sheet and look for constructions that are both recurring (three
-  or more logged instances) and not yet trending toward resolution (see
-  `language-progress-review` for how to read a trend). That's a
-  higher-value drilling target than something chosen arbitrarily, because it
-  addresses what the accumulated record actually shows as sticky, rather
-  than a guess at what needs work.
+  Event Log sheet and look for domains or constructions that are both
+  recurring and not yet trending toward resolution (see
+  `language-progress-review` for how to read a trend). Recurring means
+  three or more *error rows* (any outcome other than `correct-first-try`)
+  within the last six weeks, on at least two different dates, counting
+  only rows dated after the domain's most recent "taught" note or `clear`
+  screening on the Coverage Map (the tracker's README has the same
+  definition). All three rows must fall inside the window; older errors
+  don't count. Sessions of this skill and `language-teach` count
+  differently, because they log every item and this skill includes hard
+  items on purpose: all `test-skill` (or all `teach-skill`) rows in one
+  domain on one date are one session, which counts as a single error row
+  if more than one in five of its items were wrong, and as none otherwise.
+  Error rows from other sources count one by one. Without this, drilling a
+  nearly mastered point every week would keep it recurring indefinitely.
+  Confirmed gaps from `language-diagnostic-screen` are also good targets,
+  provided
+  the learner has already been taught the point. A recurring target is
+  higher value than something chosen arbitrarily, because it addresses
+  what the accumulated record actually shows as sticky.
 - If neither is available, ask rather than picking something arbitrary — a
   drill set aimed at the wrong target wastes the exercise.
+- Drills assume the learner has met the construction. If the learner says
+  they've never been taught it, or the first few items show they have no
+  rule to apply at all, stop and suggest `language-teach` for it instead.
 
 ## Choosing an item format
 
@@ -72,7 +89,23 @@ construction (not just their general level — someone otherwise advanced can
 still be close to a beginner at one particular point), how many items they
 want (default to 8-10 — enough to see a pattern in performance without
 becoming a slog), and whether they want feedback after each item or all at
-once at the end.
+once at the end. Remind the learner once that they can put ! after an
+answer they're sure of and ? after a guess; the marks are logged and used
+to find confident-but-wrong patterns.
+
+If the project keeps a vocabulary log, read it and use words whose next due
+date has arrived (the most overdue first, if there are more than the set
+needs) as the carrier vocabulary in the items (the nouns and verbs that
+fill the sentence frames), so vocabulary gets recycled without becoming the
+thing being tested. Keep them out of the slot being tested unless the drill
+is a vocabulary drill. Note which logged words appeared and whether the
+learner showed any sign of not knowing one (asking what it meant,
+mistranslating it, or getting an item wrong because of it rather than
+because of the construction). At the end of the session, update those
+words' last-reviewed and next-due dates as the project instructions
+describe; if they don't say, push a word's next review further out than
+its last gap when it caused no trouble, and make it due again within a day
+or two when it did.
 
 Sequence items from easier to harder within the set: start with the
 construction in as clean and unambiguous a context as possible, then
@@ -84,23 +117,21 @@ progresses.
 
 This is the part worth taking real time over, because a flawed item doesn't
 just fail to teach — it actively misleads about what the learner knows.
-Item flaws that let an item be answered correctly, or incorrectly, without
-regard to the target knowledge are well studied in educational measurement,
-and the same handful of flaws show up over and over. Check every item
-against this list before finalizing it, as a dedicated pass after drafting,
-not just vigilance while writing:
+A small set of flaws lets an item be answered correctly, or incorrectly,
+without regard to the target knowledge, and the same few show up over and
+over. Check every item against this list before finalizing it, as a
+dedicated pass after drafting, not just vigilance while writing:
 
 - **Grammatical agreement cues** — the most language-specific version of
   this problem. If a fill-in-the-blank's surrounding sentence already
   agrees in gender, number, or case with only one candidate answer, the
   item can be solved from the sentence's own grammar without knowing the
-  target rule at all. Check every blank against every option, not just the
-  intended answer.
+  target rule at all. Check every blank against every plausible candidate
+  form (every option, for multiple choice), not just the intended answer.
 - **Absolute terms** — distractors built from "always," "never," "only," or
   similarly totalizing language are disproportionately likely to be wrong
-  on their face, and learners, like test-takers generally, pick up on this
-  quickly. If a distractor needs an absolute qualifier to be wrong, it's a
-  weak distractor.
+  on their face, and learners soon pick up on this. If a distractor needs
+  an absolute qualifier to be wrong, it's a weak distractor.
 - **Length and specificity cues** — don't make the correct option
   noticeably longer, more hedged, or more precisely worded than the
   distractors just because writing an unambiguously-correct answer came out
@@ -141,30 +172,83 @@ at one item at a time and only show up scanning the finished set.
 ## Presenting the set and giving feedback
 
 Present all items before revealing any answers, unless the learner asked
-for per-item feedback. After an attempt (or the whole set, per the
-calibration choice above):
+for per-item feedback. Whichever mode is used, grade silently first and
+record each item's first-attempt result before giving any clue: that is
+what gets logged as `correct-first-try` or as an error.
 
-- State whether each answer is correct.
-- For incorrect answers, give a brief explanation of the rule — similar to
+**Whole-set feedback (the default): spot your own mistake.** Instead of
+listing what was wrong, say how many were right (e.g. "6 of 8") and invite
+the learner to find one of their own mistakes, fix it and say why it was
+wrong. If they marked a wrong answer with ! (confident), ask about that one
+first; otherwise pick whichever error seems most instructive. Ask about one
+error only, then go through the rest directly. If the set was perfect, skip
+this step.
+
+Use a clue ladder, stopping as soon as it works:
+
+1. No clue: "Can you spot one of the ones you missed?"
+2. Location: "Take another look at item 4."
+3. Category: "It's a question of [case ending / aspect / word order], not
+   vocabulary."
+4. Reveal and explain.
+
+Clues point to where or what kind of error it is, never to the correct
+form. If the location and category clues both fail, go straight to the
+reveal.
+
+When the learner answers, respond to what they actually said first
+(confirm it, or correct it gently) so a wrong diagnosis never goes
+uncorrected. If they say "just grade it", do so immediately and don't offer
+this step again for the rest of the session.
+
+**Per-item feedback (if the learner asked for it).** After each answer, say
+whether it is right. If it is wrong, give one category clue and one retry;
+if the retry fails, give the answer and explain.
+
+**In both modes:**
+
+- For every error the learner did not fix themselves, give the correct form
+  and a brief explanation of the rule — similar to
   `language-correction-partner`'s "brief" thoroughness level. This skill
   doesn't need its own tunable thoroughness axis; a worksheet-style debrief
-  after a full set is a different enough moment that the live,
-  in-conversation tuning that skill offers doesn't really apply here.
+  is a different enough moment that the live, in-conversation tuning that
+  skill offers doesn't really apply here.
 - Note any item where more than one learner-plausible reading could
   legitimately be defended — if ambiguity surfaces during grading that
   wasn't caught during writing, say so rather than marking it wrong and
-  moving on.
+  moving on. Don't log such an item as an error.
 
 ## Logging
 
-If the project's tracker workbook is available, *at the end of a session or at the user's prompting* log each item to the Event
-Log sheet: `source` = `test-skill`, `construction` = the specific point
-being tested, `outcome` = `correct-first-try` for items gotten right,
-`not-repaired` for items missed and not revisited, or `repaired-after-prompt`
-if the learner corrects it after seeing the explanation and is asked to
-redo it. This is what lets `language-progress-review` later see whether a
-drilled construction is actually improving across sets, not just within
-one.
+If the project's tracker workbook is available, log every item to the Event
+Log when the drill session ends (after the last set and its feedback), or
+earlier if the learner asks. Append to the newest copy of the workbook in
+this chat (the one you last handed back, if any; otherwise the Project
+file) rather than rebuilding it. Logging correct answers as well
+as errors is what lets `language-progress-review` see whether a drilled
+construction is actually improving across sets, not just within one.
+
+- `source` = `test-skill`; `domain` = the matching Coverage Map domain (or
+  `other`); `category` = that domain's category on the Coverage Map;
+  `construction` = the specific point the item tested.
+- `outcome` and `correction_type`, from the first attempt and what happened
+  next:
+  - right first time: `correct-first-try`, `correction_type` = `n/a`;
+  - wrong, then found and fixed with no clue: `self-repaired`,
+    `elicitation`;
+  - fixed after a location clue: `repaired-after-prompt`, `elicitation`;
+  - fixed after a category clue (including the per-item retry):
+    `repaired-after-prompt`, `metalinguistic`;
+  - answer supplied by you (revealed, or explained directly):
+    `not-repaired`, `explicit`.
+- `ai_confidence` = `lower-confidence` for any item whose answer key you
+  were less sure of; otherwise `normal`.
+- `learner_confidence` = `high` for !, `low` for ?, otherwise
+  `not-indicated`.
+
+Then hand back the updated workbook, and the vocabulary log if its review
+dates changed (the newest copy in this chat, as with the workbook), and
+remind the learner to re-upload them.
 
 ## What to avoid
 
@@ -176,35 +260,9 @@ one.
   cross-item patterns are exactly what a per-item read misses.
 - Drilling a construction picked arbitrarily when the tracker workbook was
   available and could have pointed at something actually recurring.
+- Counting all logged rows, rather than error rows, when deciding what is
+  recurring.
+- Drilling something the learner has never been taught; that belongs to
+  `language-teach`.
 - Turning this into open conversation practice — that drift belongs to
   `language-correction-partner`, not here.
-
-
-## Spot-your-own-mistake step (for submitted problem sets)
-
-When the learner submits answers to a set, grade it silently first and record the outcomes
-from that first attempt, before any clue is given. Then, instead of listing
-what was wrong, say how many were right (e.g. "6 of 8") and invite the
-learner to find one of their own mistakes and say why it's wrong. If they
-marked an answer as confident (!) and it was wrong, ask about that one
-first; otherwise pick whichever error seems most instructive. If several
-items were wrong, ask about just one and explain the rest directly. If the
-set was perfect, skip this step. This replaces any instruction to state
-which answers were wrong straight away.
-
-Use a clue ladder, stopping as soon as it works:
-1. No clue: "Can you spot one of the ones you missed?"
-2. Location: "Take another look at item 4."
-3. Category: "It's a question of [case ending / aspect / word order], not
-   vocabulary."
-4. Reveal and explain.
-Clues point to where or what kind of error it is, never to the correct
-form. After two clues without progress, go straight to the reveal.
-
-When the learner answers, respond to what they actually said first
-(confirm it, or correct it gently) so a wrong diagnosis never goes
-uncorrected. If they say "just grade it", do so immediately and don't
-offer this step again for the next few sets.
-
-Logging: an error spotted with no clue is self-repaired; spotted after a
-clue is repaired-after-prompt; revealed by you is not-repaired.

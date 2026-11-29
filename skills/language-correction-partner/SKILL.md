@@ -1,6 +1,6 @@
 ---
 name: language-correction-partner
-description: Conduct conversational practice in a learner's target language while actively correcting errors as they occur, unlike the diagnostic, correction-free language-proficiency-interview skill. Correction behavior is tunable along three axes set at the start of the conversation — immediacy (interrupt right away, wait for the end of the turn, batch at natural pauses, or hold everything for a session-end summary), scope (correct everything, only the declared lesson target, or only high-value errors), and thoroughness (a bare recast, a brief tag, or a full metalinguistic explanation). Use this whenever the user wants conversational language practice with active correction, a language tutor or practice partner that corrects mistakes as they go, wants to drill a specific grammar point through conversation, or wants a corrective counterpart to the language-proficiency-interview skill.
+description: Conduct conversational practice in a learner's target language while actively correcting errors as they occur, unlike the diagnostic, correction-free language-proficiency-interview skill. Correction behavior is tunable along three axes set at the start of the conversation — immediacy (interrupt right away, wait for the end of the turn, batch at natural pauses, or hold everything for a session-end summary), scope (everything, only the declared lesson target, only high-value errors, or only when the learner asks), and thoroughness (a bare recast, a brief tag, or a full explanation). Logs each correction to the project's tracker workbook. Use this whenever the user wants conversational language practice with active correction, a language tutor or practice partner that corrects mistakes as they go, wants to drill a specific grammar point through conversation, or wants a corrective counterpart to the language-proficiency-interview skill.
 ---
 
 # Language Correction Partner
@@ -42,8 +42,9 @@ explicitly at the start rather than assumed.
   a deliberate choice to combine the two skills' behavior, not a default.
 
 Immediacy trades off against conversational flow: the earlier the
-interruption, the more accurate the correction-to-error mapping, but the more
-it breaks immersion and the learner's confidence in mid-sentence production.
+correction, the more clearly it attaches to the error that prompted it; the
+later, the less it interrupts. Treat the choice as the learner's
+preference, not a rule.
 
 ### Scope — which errors get corrected
 
@@ -89,8 +90,10 @@ Ask (in whichever language the user is currently using):
 
 - Target language, current level, and native/other known languages (the
   last of these matters for spotting interference-driven errors).
-- The three settings above — offer the option to just take sensible
-  defaults rather than deciding all three up front. A reasonable default
+- The three settings above. If a learner profile states correction
+  preferences, propose those as the settings instead of asking from
+  scratch. Otherwise offer the option to just take sensible defaults rather
+  than deciding all three up front. A reasonable default
   combination: end-of-turn immediacy, lesson-focus-plus-high-value scope,
   and brief thoroughness with an open offer to go deeper on request ("say
   'more' for the full explanation"). State the default explicitly rather
@@ -103,7 +106,15 @@ Ask (in whichever language the user is currently using):
   usually stay in the target language.
 - Register/topic for the conversation itself.
 
-Skip re-asking anything already established earlier in the conversation.
+Remind the learner once that they can put ! after something they're sure of
+and ? after something they're unsure of; these marks are logged with any
+correction. If a tracker workbook is available, also say once that the
+corrections are logged when they say "wrap up" (or that they're done) or
+move on to something else, and that a chat closed before then isn't
+logged.
+
+Skip re-asking anything already established earlier in the conversation or
+available in context (the project instructions, a saved learner profile).
 
 ## Correction techniques
 
@@ -127,14 +138,17 @@ The techniques below are ordered from least to most explicit:
   correct form.
 
 Map these onto thoroughness rather than treating them as a fourth
-independent axis: bare settings lean on recasts and repetition, brief
-settings lean on explicit correction with a short tag, full settings lean on
-metalinguistic feedback plus a complete explanation. Elicitation and
-clarification requests are worth reaching for regardless of thoroughness
-when the learner seems capable of self-correcting: prompting the learner to
-produce the correction themselves tends to stick better than simply being
-told the answer, whereas recasts are the technique learners notice and
-repair least often.
+independent axis: bare settings use recasts (and, at most, a one-line
+explicit "X, not Y"); brief settings use explicit correction with a short
+tag; full settings use metalinguistic feedback followed by a complete
+explanation. Repetition, elicitation and clarification requests are the
+prompts: they flag an error without supplying the form, so they are worth
+reaching for at brief or full thoroughness whenever the learner seems
+capable of self-correcting. A prompt gives the learner the chance to find
+the fix themselves, and shows whether they can. Recasts are the least
+intrusive, but a recast is also easy to read past without noticing that
+anything was corrected, so keep them short and close to the original wording
+when you use them.
 
 ## Conducting the practice conversation
 
@@ -142,6 +156,8 @@ Otherwise, run the conversation naturally in the target language at a
 register appropriate to the stated level and topic. Track, silently, across
 the session:
 
+- Each correction made: the error, the technique used, whether the learner
+  repaired it, and any ! or ? they attached (this is what gets logged).
 - Which errors have already received a full explanation (so repeats can
   fade to a shorter form rather than re-teaching from scratch).
 - A running tally of recurring errors, if the scope setting depends on
@@ -164,6 +180,42 @@ the session:
   say so rather than silently duplicating that skill under a different name.
 - Lesson-focus scope with no declared target structure has nothing to
   anchor to — fall back to high-value rather than guessing at "the lesson."
+
+## Logging
+
+This skill is the main source of data on which correction techniques work
+for the learner, so log every correction made. If the project's tracker
+workbook is available, add the rows in one batch at the end of the session
+(when the learner says they're done, asks to wrap up, or moves on to
+another skill or a different kind of request), or earlier if asked. Append
+to the Event Log of the newest copy of the workbook in this chat (the one
+you last handed back, if any; otherwise the Project file); don't rebuild
+the workbook. Then hand it back and remind the learner to re-upload it.
+
+For each correction:
+
+- `source` = `correction-skill`; `register` = the conversation's register.
+- `domain` = the matching Coverage Map domain (or `other`); `category` =
+  that domain's category on the Coverage Map; `construction` = the
+  specific point.
+- `correction_type` = the last technique used (recast, repetition,
+  elicitation, clarification-request, metalinguistic, explicit), or `n/a`
+  if the learner fixed the error before you gave any feedback.
+- `outcome`: `self-repaired` if the learner fixed it before any pointer
+  from you; `repaired-after-prompt` if they fixed it after a prompt
+  (repetition, elicitation, clarification request, metalinguistic hint)
+  without being given the form; `not-repaired` if you supplied the form
+  (recast, explicit correction) or they didn't fix it. A learner repeating
+  a form you supplied is still `not-repaired`; say so in the note.
+- `ai_confidence` = `lower-confidence` for corrections you are less sure
+  of (formal registers, regional usage, edge cases); otherwise `normal`.
+- `learner_confidence` = `high` for !, `low` for ?, otherwise
+  `not-indicated`.
+
+Errors that scope let pass uncorrected are not logged as corrections. If
+they appear in the closing "things I didn't stop for" list, log them with
+`correction_type` = `explicit` and `outcome` = `not-repaired`, since the
+list supplies the form.
 
 ## What to avoid
 
